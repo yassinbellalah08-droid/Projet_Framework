@@ -1,0 +1,983 @@
+{
+  "info": {
+    "name": "Gestion des ventes",
+    "description": "Après le premier démarrage, Hibernate crée les tables. Sur une base vide, exécuter les requêtes Préparation 1 à 8 dans l’ordre de leur numéro pour ajouter les données de démonstration. Copier les identifiants retournés dans les variables indiquées, puis exécuter les autres requêtes de chaque dossier dans l’ordre. Le fichier SQL est l’export à joindre au dépôt.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Préparation 1 · Créer Sarra (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable clientDemoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Sarra Ben Salem\",\n  \"email\": \"sarra@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrer les clients par nom (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients?nom=sarra",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "sarra"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La recherche trouve Sarra Ben Salem."
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un client (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients"
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable clientTestId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client temporaire\",\n  \"email\": \"temporaire@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter le client créé (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. Le nom et l’email correspondent à la création."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier le client créé (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. Le nom et l’email sont modifiés.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client modifié\",\n  \"email\": \"temporaire.modifie@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer le client créé (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "clients",
+                "{{clientTestId}}"
+              ]
+            },
+            "description": "Code attendu 204. Le client temporaire est supprimé. La réponse est vide."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Catégories",
+      "item": [
+        {
+          "name": "Préparation 2 · Créer la catégorie Informatique (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable categorieDemoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Informatique\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrer les catégories par nom (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?nom=infor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "infor"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La recherche trouve la catégorie Informatique."
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une catégorie (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable categorieTestId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Accessoires de test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter la catégorie créée (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "{{categorieTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. La catégorie temporaire est retournée."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier la catégorie créée (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "{{categorieTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. Le nouveau nom est retourné.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Accessoires révisés\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer la catégorie créée (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "{{categorieTestId}}"
+              ]
+            },
+            "description": "Code attendu 204. La catégorie temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Produits",
+      "item": [
+        {
+          "name": "Préparation 3 · Créer le clavier à 100,00 (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable clavierDemoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Clavier mécanique\",\n  \"prix\": 100.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Préparation 4 · Créer la souris à 25,50 (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable sourisDemoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Souris sans fil\",\n  \"prix\": 25.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Préparation 8 · Augmenter le prix du clavier à 120,00 (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{clavierDemoId}}?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits",
+                "{{clavierDemoId}}"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. Exécuter cette étape après les deux lignes de démonstration. Le prix du catalogue change et celui de la ligne reste à 100,00.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Clavier mécanique\",\n  \"prix\": 120.0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les produits de la catégorie Informatique (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La réponse contient les produits rattachés à la catégorie Informatique."
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un produit dans la catégorie Informatique (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable produitTestId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Casque de test\",\n  \"prix\": 85.9\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter le produit créé (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{produitTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits",
+                "{{produitTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. La réponse inclut le prix et la catégorie."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier le prix du produit créé (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{produitTestId}}?categorieId={{categorieDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits",
+                "{{produitTestId}}"
+              ],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. Le prix devient 90,50.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Casque de test\",\n  \"prix\": 90.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer le produit créé (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{produitTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "produits",
+                "{{produitTestId}}"
+              ]
+            },
+            "description": "Code attendu 204. Le produit temporaire est supprimé. La réponse est vide."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ventes",
+      "item": [
+        {
+          "name": "Préparation 5 · Créer la vente de démonstration (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable venteDemoId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateVente\": \"2026-12-05\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les ventes de Sarra (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La réponse contient les ventes de Sarra."
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une vente pour Sarra (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable venteTestId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateVente\": \"2026-12-08\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter la vente créée (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes",
+                "{{venteTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. La date et le client correspondent à la création."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier la date de la vente créée (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}?clientId={{clientDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes",
+                "{{venteTestId}}"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La nouvelle date est retournée.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateVente\": \"2026-12-09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer la vente créée (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ventes",
+                "{{venteTestId}}"
+              ]
+            },
+            "description": "Code attendu 204. La vente temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Lignes de vente",
+      "item": [
+        {
+          "name": "Préparation 6 · Ajouter deux claviers à la vente (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente"
+              ],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{clavierDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Code attendu 201. La ligne enregistre le prix unitaire de 100,00."
+          },
+          "response": []
+        },
+        {
+          "name": "Préparation 7 · Ajouter une souris à la vente (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{sourisDemoId}}&quantite=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente"
+              ],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{sourisDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Code attendu 201. La ligne enregistre le prix unitaire de 25,50."
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les lignes pour la vente de démonstration (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente"
+              ],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 200. Les résultats sont rattachés à la vente de démonstration."
+          },
+          "response": []
+        },
+        {
+          "name": "Ajouter une ligne à la vente de démonstration (201)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente"
+              ],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{clavierDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Code attendu 201. Le prix unitaire est 120,00. Reporter le champ id de la réponse dans la variable ligneTestId."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter la ligne créée (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente",
+                "{{ligneTestId}}"
+              ]
+            },
+            "description": "Code attendu 200. La réponse contient le produit, la vente, le prix unitaire et la quantité."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier la quantité de la ligne créée (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente",
+                "{{ligneTestId}}"
+              ],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{clavierDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La quantité devient 2 et le prix unitaire reste 120,00."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer la ligne créée (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "lignes-vente",
+                "{{ligneTestId}}"
+              ]
+            },
+            "description": "Code attendu 204. La ligne temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "clientTestId",
+      "value": ""
+    },
+    {
+      "key": "categorieTestId",
+      "value": ""
+    },
+    {
+      "key": "produitTestId",
+      "value": ""
+    },
+    {
+      "key": "venteTestId",
+      "value": ""
+    },
+    {
+      "key": "ligneTestId",
+      "value": ""
+    },
+    {
+      "key": "clientDemoId",
+      "value": ""
+    },
+    {
+      "key": "categorieDemoId",
+      "value": ""
+    },
+    {
+      "key": "clavierDemoId",
+      "value": ""
+    },
+    {
+      "key": "sourisDemoId",
+      "value": ""
+    },
+    {
+      "key": "venteDemoId",
+      "value": ""
+    }
+  ]
+}
