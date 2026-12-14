@@ -15,13 +15,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
             },
             "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable clientDemoId.",
             "body": {
@@ -37,19 +32,28 @@
           "response": []
         },
         {
+          "name": "Lister les clients (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
+            },
+            "description": "Code attendu 200. Le client de démonstration est présent."
+          },
+          "response": []
+        },
+        {
           "name": "Filtrer les clients par nom (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients?nom=sarra",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"],
               "query": [
                 {
                   "key": "nom",
@@ -62,24 +66,85 @@
           "response": []
         },
         {
+          "name": "Lister les clients avec un filtre vide (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients?nom=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Code attendu 400. Le filtre nom est refusé."
+          },
+          "response": []
+        },
+        {
           "name": "Créer un client (201)",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
             },
             "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable clientTestId.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nom\": \"Client temporaire\",\n  \"email\": \"temporaire@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un client avec un email invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
+            },
+            "description": "Code attendu 400. Une adresse email valide est obligatoire.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client temporaire\",\n  \"email\": \"incorrect\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un client avec un email déjà utilisé (409)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients"]
+            },
+            "description": "Code attendu 409. L’adresse de Sarra est déjà enregistrée.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client temporaire\",\n  \"email\": \"sarra@example.test\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -96,16 +161,24 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients",
-                "{{clientTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientTestId}}"]
             },
             "description": "Code attendu 200. Le nom et l’email correspondent à la création."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter un client inexistant (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{idInexistant}}"]
+            },
+            "description": "Code attendu 404. Aucun client ne porte cet identifiant."
           },
           "response": []
         },
@@ -116,14 +189,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients",
-                "{{clientTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientTestId}}"]
             },
             "description": "Code attendu 200. Le nom et l’email sont modifiés.",
             "body": {
@@ -139,22 +206,67 @@
           "response": []
         },
         {
+          "name": "Modifier un client avec un email déjà utilisé (409)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientTestId}}"]
+            },
+            "description": "Code attendu 409. L’email d’un autre client est refusé.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Client modifié\",\n  \"email\": \"sarra@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un client lié à une vente (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientDemoId}}"]
+            },
+            "description": "Code attendu 409. Sarra est référencée par la vente de démonstration."
+          },
+          "response": []
+        },
+        {
           "name": "Supprimer le client créé (204)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "clients",
-                "{{clientTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientTestId}}"]
             },
             "description": "Code attendu 204. Le client temporaire est supprimé. La réponse est vide."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une seconde fois le même client (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/clients/{{clientTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "clients", "{{clientTestId}}"]
+            },
+            "description": "Code attendu 404. Le client temporaire a déjà été supprimé."
           },
           "response": []
         }
@@ -170,13 +282,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
             },
             "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable categorieDemoId.",
             "body": {
@@ -192,19 +299,28 @@
           "response": []
         },
         {
+          "name": "Lister les catégories (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            },
+            "description": "Code attendu 200. La catégorie Informatique apparaît."
+          },
+          "response": []
+        },
+        {
           "name": "Filtrer les catégories par nom (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories?nom=infor",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"],
               "query": [
                 {
                   "key": "nom",
@@ -217,24 +333,62 @@
           "response": []
         },
         {
+          "name": "Lister les catégories avec un filtre vide (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories?nom=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Code attendu 400. Le filtre nom est refusé."
+          },
+          "response": []
+        },
+        {
           "name": "Créer une catégorie (201)",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
             },
             "description": "Code attendu 201. Reporter le champ id de la réponse dans la variable categorieTestId.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"nom\": \"Accessoires de test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une catégorie sans nom (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories"]
+            },
+            "description": "Code attendu 400. Le nom est obligatoire.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -251,16 +405,24 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "{{categorieTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieTestId}}"]
             },
             "description": "Code attendu 200. La catégorie temporaire est retournée."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter une catégorie inexistante (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{idInexistant}}"]
+            },
+            "description": "Code attendu 404. Aucune catégorie ne porte cet identifiant."
           },
           "response": []
         },
@@ -271,14 +433,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "{{categorieTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieTestId}}"]
             },
             "description": "Code attendu 200. Le nouveau nom est retourné.",
             "body": {
@@ -294,22 +450,67 @@
           "response": []
         },
         {
+          "name": "Modifier une catégorie avec un nom vide (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieTestId}}"]
+            },
+            "description": "Code attendu 400. Le nom doit contenir au moins un caractère.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \" \"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une catégorie contenant des produits (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieDemoId}}"]
+            },
+            "description": "Code attendu 409. La catégorie Informatique est référencée par des produits."
+          },
+          "response": []
+        },
+        {
           "name": "Supprimer la catégorie créée (204)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "categories",
-                "{{categorieTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieTestId}}"]
             },
             "description": "Code attendu 204. La catégorie temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une seconde fois la même catégorie (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/categories/{{categorieTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "categories", "{{categorieTestId}}"]
+            },
+            "description": "Code attendu 404. La catégorie temporaire a déjà été supprimée."
           },
           "response": []
         }
@@ -325,13 +526,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
               "query": [
                 {
                   "key": "categorieId",
@@ -359,13 +555,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
               "query": [
                 {
                   "key": "categorieId",
@@ -393,14 +584,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits/{{clavierDemoId}}?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits",
-                "{{clavierDemoId}}"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{clavierDemoId}}"],
               "query": [
                 {
                   "key": "categorieId",
@@ -422,19 +607,28 @@
           "response": []
         },
         {
+          "name": "Lister les produits (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"]
+            },
+            "description": "Code attendu 200. Les produits de démonstration apparaissent."
+          },
+          "response": []
+        },
+        {
           "name": "Lister les produits de la catégorie Informatique (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
               "query": [
                 {
                   "key": "categorieId",
@@ -447,19 +641,74 @@
           "response": []
         },
         {
+          "name": "Lister les produits avec un identifiant de catégorie invalide (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Code attendu 400. Un identifiant positif est attendu."
+          },
+          "response": []
+        },
+        {
+          "name": "Rechercher les produits dont le nom contient clavier (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/recherche?nom=clavier",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "recherche"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": "clavier"
+                }
+              ]
+            },
+            "description": "Code attendu 200. Le clavier de démonstration est retourné."
+          },
+          "response": []
+        },
+        {
+          "name": "Rechercher un produit avec un nom vide (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/recherche?nom=",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "recherche"],
+              "query": [
+                {
+                  "key": "nom",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Code attendu 400. Le nom recherché est obligatoire."
+          },
+          "response": []
+        },
+        {
           "name": "Créer un produit dans la catégorie Informatique (201)",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
               "query": [
                 {
                   "key": "categorieId",
@@ -481,22 +730,88 @@
           "response": []
         },
         {
+          "name": "Créer un produit avec un prix négatif (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{categorieDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 400. Le prix doit être strictement positif.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Casque de test\",\n  \"prix\": -10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un produit dans une catégorie inexistante (404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits?categorieId={{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits"],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{idInexistant}}"
+                }
+              ]
+            },
+            "description": "Code attendu 404. La catégorie demandée est introuvable.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Casque de test\",\n  \"prix\": 85.9\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Consulter le produit créé (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits/{{produitTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits",
-                "{{produitTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{produitTestId}}"]
             },
             "description": "Code attendu 200. La réponse inclut le prix et la catégorie."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter un produit inexistant (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{idInexistant}}"]
+            },
+            "description": "Code attendu 404. Aucun produit ne porte cet identifiant."
           },
           "response": []
         },
@@ -507,14 +822,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits/{{produitTestId}}?categorieId={{categorieDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits",
-                "{{produitTestId}}"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{produitTestId}}"],
               "query": [
                 {
                   "key": "categorieId",
@@ -536,22 +845,73 @@
           "response": []
         },
         {
+          "name": "Modifier un produit avec un prix à trois décimales (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{produitTestId}}?categorieId={{categorieDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{produitTestId}}"],
+              "query": [
+                {
+                  "key": "categorieId",
+                  "value": "{{categorieDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 400. Le prix doit avoir deux décimales au maximum.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Casque de test\",\n  \"prix\": 90.501\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un produit présent dans une vente (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{clavierDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{clavierDemoId}}"]
+            },
+            "description": "Code attendu 409. Le clavier figure déjà sur une ligne de vente."
+          },
+          "response": []
+        },
+        {
           "name": "Supprimer le produit créé (204)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/produits/{{produitTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "produits",
-                "{{produitTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{produitTestId}}"]
             },
             "description": "Code attendu 204. Le produit temporaire est supprimé. La réponse est vide."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une seconde fois le même produit (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/produits/{{produitTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "produits", "{{produitTestId}}"]
+            },
+            "description": "Code attendu 404. Le produit temporaire a déjà été supprimé."
           },
           "response": []
         }
@@ -567,13 +927,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
               "query": [
                 {
                   "key": "clientId",
@@ -595,19 +950,28 @@
           "response": []
         },
         {
+          "name": "Lister les ventes (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"]
+            },
+            "description": "Code attendu 200. La vente de démonstration et son client sont visibles."
+          },
+          "response": []
+        },
+        {
           "name": "Lister les ventes de Sarra (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
               "query": [
                 {
                   "key": "clientId",
@@ -620,19 +984,90 @@
           "response": []
         },
         {
+          "name": "Lister les ventes d’un client inexistant (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{idInexistant}}"
+                }
+              ]
+            },
+            "description": "Code attendu 404. Le client demandé est introuvable."
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les lignes de la vente de démonstration (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteDemoId}}/lignes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteDemoId}}", "lignes"]
+            },
+            "description": "Code attendu 200. Les lignes incluent leurs produits et une référence à la vente sans récursion JSON."
+          },
+          "response": []
+        },
+        {
+          "name": "Lister les lignes d’une vente inexistante (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{idInexistant}}/lignes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{idInexistant}}", "lignes"]
+            },
+            "description": "Code attendu 404. La vente demandée est introuvable."
+          },
+          "response": []
+        },
+        {
+          "name": "Calculer le total de la vente de démonstration (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteDemoId}}/total",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteDemoId}}", "total"]
+            },
+            "description": "Code attendu 200. La réponse vaut 225,50. Le calcul utilise les prix enregistrés sur les lignes."
+          },
+          "response": []
+        },
+        {
+          "name": "Calculer le total d’une vente inexistante (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{idInexistant}}/total",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{idInexistant}}", "total"]
+            },
+            "description": "Code attendu 404. La vente demandée est introuvable."
+          },
+          "response": []
+        },
+        {
           "name": "Créer une vente pour Sarra (201)",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
               "query": [
                 {
                   "key": "clientId",
@@ -654,22 +1089,102 @@
           "response": []
         },
         {
+          "name": "Créer une vente sans date (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{clientDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 400. La date est obligatoire.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une vente pour un client inexistant (404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes?clientId={{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes"],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{idInexistant}}"
+                }
+              ]
+            },
+            "description": "Code attendu 404. Le client demandé est introuvable.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateVente\": \"2026-12-08\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
           "name": "Consulter la vente créée (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes",
-                "{{venteTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}"]
             },
             "description": "Code attendu 200. La date et le client correspondent à la création."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter une vente inexistante (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{idInexistant}}"]
+            },
+            "description": "Code attendu 404. Aucune vente ne porte cet identifiant."
+          },
+          "response": []
+        },
+        {
+          "name": "Calculer le total d’une vente sans ligne (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}/total",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}", "total"]
+            },
+            "description": "Code attendu 200. La réponse vaut 0,00."
           },
           "response": []
         },
@@ -680,14 +1195,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}?clientId={{clientDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes",
-                "{{venteTestId}}"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}"],
               "query": [
                 {
                   "key": "clientId",
@@ -709,22 +1218,73 @@
           "response": []
         },
         {
+          "name": "Modifier une vente avec une date invalide (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}?clientId={{clientDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}"],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientDemoId}}"
+                }
+              ]
+            },
+            "description": "Code attendu 400. La date doit être au format AAAA-MM-JJ et exister.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateVente\": \"invalide\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une vente contenant des lignes (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteDemoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteDemoId}}"]
+            },
+            "description": "Code attendu 409. La vente de démonstration contient des lignes."
+          },
+          "response": []
+        },
+        {
           "name": "Supprimer la vente créée (204)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "ventes",
-                "{{venteTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}"]
             },
             "description": "Code attendu 204. La vente temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une seconde fois la même vente (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ventes/{{venteTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "ventes", "{{venteTestId}}"]
+            },
+            "description": "Code attendu 404. La vente temporaire a déjà été supprimée."
           },
           "response": []
         }
@@ -740,13 +1300,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=2",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
               "query": [
                 {
                   "key": "venteId",
@@ -773,13 +1328,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{sourisDemoId}}&quantite=1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
               "query": [
                 {
                   "key": "venteId",
@@ -800,19 +1350,28 @@
           "response": []
         },
         {
+          "name": "Lister toutes les lignes de vente (200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"]
+            },
+            "description": "Code attendu 200. Les lignes de démonstration apparaissent."
+          },
+          "response": []
+        },
+        {
           "name": "Lister les lignes pour la vente de démonstration (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
               "query": [
                 {
                   "key": "venteId",
@@ -825,19 +1384,34 @@
           "response": []
         },
         {
+          "name": "Lister les lignes avec un identifiant de vente invalide (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Code attendu 400. Un identifiant positif est attendu."
+          },
+          "response": []
+        },
+        {
           "name": "Ajouter une ligne à la vente de démonstration (201)",
           "request": {
             "method": "POST",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=1",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
               "query": [
                 {
                   "key": "venteId",
@@ -858,22 +1432,86 @@
           "response": []
         },
         {
+          "name": "Ajouter une ligne avec une quantité nulle (400)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{clavierDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Code attendu 400. La quantité doit être strictement positive."
+          },
+          "response": []
+        },
+        {
+          "name": "Ajouter une ligne avec un produit inexistant (404)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente?venteId={{venteDemoId}}&produitId={{idInexistant}}&quantite=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente"],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{idInexistant}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Code attendu 404. Le produit demandé est introuvable."
+          },
+          "response": []
+        },
+        {
           "name": "Consulter la ligne créée (200)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente",
-                "{{ligneTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"]
             },
             "description": "Code attendu 200. La réponse contient le produit, la vente, le prix unitaire et la quantité."
+          },
+          "response": []
+        },
+        {
+          "name": "Consulter une ligne inexistante (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{idInexistant}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{idInexistant}}"]
+            },
+            "description": "Code attendu 404. Aucune ligne ne porte cet identifiant."
           },
           "response": []
         },
@@ -884,14 +1522,8 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}?venteId={{venteDemoId}}&produitId={{clavierDemoId}}&quantite=2",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente",
-                "{{ligneTestId}}"
-              ],
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"],
               "query": [
                 {
                   "key": "venteId",
@@ -912,22 +1544,86 @@
           "response": []
         },
         {
+          "name": "Changer le produit de la ligne créée (200)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}?venteId={{venteDemoId}}&produitId={{sourisDemoId}}&quantite=2",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{sourisDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "2"
+                }
+              ]
+            },
+            "description": "Code attendu 200. La ligne prend le prix de la souris, soit 25,50."
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier une ligne avec une quantité négative (400)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}?venteId={{venteDemoId}}&produitId={{sourisDemoId}}&quantite=-1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"],
+              "query": [
+                {
+                  "key": "venteId",
+                  "value": "{{venteDemoId}}"
+                },
+                {
+                  "key": "produitId",
+                  "value": "{{sourisDemoId}}"
+                },
+                {
+                  "key": "quantite",
+                  "value": "-1"
+                }
+              ]
+            },
+            "description": "Code attendu 400. La quantité doit être strictement positive."
+          },
+          "response": []
+        },
+        {
           "name": "Supprimer la ligne créée (204)",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "api",
-                "lignes-vente",
-                "{{ligneTestId}}"
-              ]
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"]
             },
             "description": "Code attendu 204. La ligne temporaire est supprimée. La réponse est vide."
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une seconde fois la même ligne (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/lignes-vente/{{ligneTestId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "lignes-vente", "{{ligneTestId}}"]
+            },
+            "description": "Code attendu 404. La ligne temporaire a déjà été supprimée."
           },
           "response": []
         }
@@ -938,6 +1634,10 @@
     {
       "key": "baseUrl",
       "value": "http://localhost:8080"
+    },
+    {
+      "key": "idInexistant",
+      "value": "999999"
     },
     {
       "key": "clientTestId",
